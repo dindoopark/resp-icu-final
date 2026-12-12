@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#06080c">
+<meta name="color-scheme" content="light">
+<title>호흡기 기말 정리</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2306080c'/%3E%3Cpath d='M12 4v6m0 0-4 4m4-4 4 4M8 14l-2.4 1.6M8 14v3.4M16 14l2.4 1.6M16 14v3.4' stroke='%23a8d4ff' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-locked">
+
+<div id="gate" class="gate">
+  <canvas id="gate-canvas" class="gate-cv" aria-hidden="true"></canvas>
+  <div class="gate-shade" aria-hidden="true"></div>
+  <form id="gate-form" class="gate-card" autocomplete="on" novalidate>
+    <p class="gate-eyebrow">2026-2 · 호흡기계 중환자간호</p>
+    <h1 class="gate-title">기말 정리</h1>
+    <p class="gate-sub">결핵 · 폐색전증 · 폐렴 · 폐부종</p>
+    <input type="text" name="username" value="resp-final" autocomplete="username" hidden aria-hidden="true" tabindex="-1">
+    <div class="gate-field">
+      <label class="sr-only" for="gate-pw">비밀번호</label>
+      <input id="gate-pw" name="password" type="password" autocomplete="current-password" placeholder="비밀번호" spellcheck="false" autocapitalize="off" enterkeyhint="go">
+      <button type="submit" class="gate-go" aria-label="열기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="gate-load" aria-hidden="true"><i></i></div>
+    <label class="gate-remember"><input type="checkbox" id="gate-remember"><span class="box" aria-hidden="true"></span>이 기기에서 기억</label>
+    <p class="gate-msg" id="gate-msg" role="alert" aria-live="assertive"></p>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="#/" aria-label="홈">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v6.5m0 0-4 4m4-4 4 4M8 14l-2.4 1.6M8 14v3.4M16 14l2.4 1.6M16 14v3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="16.4" r="1.25" fill="currentColor"/><circle cx="8" cy="19" r="1.25" fill="currentColor"/><circle cx="19" cy="16.4" r="1.25" fill="currentColor"/><circle cx="16" cy="19" r="1.25" fill="currentColor"/></svg>
+        <span>기말 정리</span>
+      </a>
+      <nav class="top-parts" id="top-parts" aria-label="파트"></nav>
+      <div class="top-act">
+        <button type="button" class="tbtn" data-act="search" aria-label="검색">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="lbl">검색</span><kbd>/</kbd>
+        </button>
+        <a class="tbtn" href="#/wrong" aria-label="오답노트">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l3 3v13H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9.5 11 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span class="lbl">오답</span><b class="badge" id="wrong-count" hidden>0</b>
+        </a>
+        <button type="button" class="tbtn fx-btn" data-act="fx" aria-pressed="true" aria-label="효과 켜기/끄기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.6 9 19 10.5 13.6 12 12 17.5 10.4 12 5 10.5 10.4 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.5 16v4M16.5 18h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span class="lbl fx-lbl">효과 켬</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot-disc" id="foot-disc"></p>
+      <p class="foot-meta"><span id="foot-built"></span><button type="button" class="linkbtn" data-act="lock">잠그기</button></p>
+    </div>
+  </footer>
+</div>
+
+<div id="lightbox" class="lb" hidden role="dialog" aria-modal="true" aria-label="슬라이드 크게 보기">
+  <div class="lb-top">
+    <div class="lb-info"><span class="lb-title"></span><span class="lb-count"></span></div>
+    <div class="lb-tools">
+      <button type="button" class="lb-b" data-lb-act="out" aria-label="축소">−</button>
+      <button type="button" class="lb-b" data-lb-act="in" aria-label="확대">+</button>
+      <button type="button" class="lb-b lb-x" data-lb-act="close" aria-label="닫기">닫기</button>
+    </div>
+  </div>
+  <div class="lb-stage"><img class="lb-img" alt=""><div class="lb-spin" aria-hidden="true"></div></div>
+  <button type="button" class="lb-nav lb-prev" data-lb-act="prev" aria-label="이전 슬라이드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button type="button" class="lb-nav lb-next" data-lb-act="next" aria-label="다음 슬라이드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="lb-cap"></div>
+</div>
+
+<div id="search" class="sheet" hidden role="dialog" aria-modal="true" aria-label="검색">
+  <div class="sheet-box">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="search-in" type="search" placeholder="노트·문제 검색 (예: TST, troponin, 별표)" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <button type="button" class="linkbtn" data-act="search-close">닫기</button>
+    </div>
+    <div class="search-res" id="search-res"></div>
+  </div>
+</div>
+
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="loader.js"></script>
+<script src="fx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
